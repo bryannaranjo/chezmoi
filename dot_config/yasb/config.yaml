@@ -220,7 +220,7 @@ widgets:
     options:
       label: "<span>{icon}</span> {temp}"
       label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-      api_key: "3bf4cf9a7c3f40d6b31174128242807"
+      api_key: "058bf24e03f5495491c170157261911"
       update_interval: 600
       hide_decimal: true
       location: "33326"   # ZIP for Weston, FL — unambiguous lookup

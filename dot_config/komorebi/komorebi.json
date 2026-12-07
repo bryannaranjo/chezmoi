@@ -40,11 +40,18 @@
       "kind": "Class",
       "id": "Notepad",
       "matching_strategy": "Equals"
-    },
+    },   
     {
       "kind": "Exe",
       "id": "Code.exe",
       "matching_strategy": "Equals"
+    }
+  ],
+  "ignore_rules": [
+    { 
+      "kind": "Title", 
+      "id": " - SSH shell - ", 
+      "matching_strategy": "Contains" 
     }
   ],
   "stackbar": {

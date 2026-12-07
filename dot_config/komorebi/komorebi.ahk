@@ -33,46 +33,53 @@ K(cmd) {
         MsgBox("Failed to run komorebi command: " . cmd . "`n`nError: " . e.Message)
     }
 }
-
 ; =============================================================================
-; 2. FOCUS & MOVEMENT (Alt + Arrows)
+; 2. FOCUS & MOVEMENT
 ; =============================================================================
+; Arrow Focus (Alt + Arrows)
 !Left::K("focus left")
-!Right::K("focus right")
 !Down::K("focus down")
 !Up::K("focus up")
+!Right::K("focus right")
 
-; Move windows (Alt + Shift + Arrows)
+; Arrow Move (Alt + Shift + Arrows)
 !+Left::K("move left")
 !+Down::K("move down")
 !+Up::K("move up")
 !+Right::K("move right")
 
-; VIM style nav(HJKL)
+; Vim Focus (Alt + HJKL)
 !h::K("focus left")
 !j::K("focus down")
 !k::K("focus up")
 !l::K("focus right")
 
-; Move windows 
+; Vim Move (Alt + Shift + HJKL)
 !+h::K("move left")
 !+j::K("move down")
 !+k::K("move up")
 !+l::K("move right")
 
 ; =============================================================================
-; 3. STACKING / HIDING (The "Hide Behind" setup)
+; 3. STACKING / TABS
 ; =============================================================================
-; Stack current window onto the one to the left (Alt + S)
+; Stack Directional - Arrows (Ctrl + Alt + Arrows)
 ^!Left::K("stack left")
-^!Right::K("stack right")
-^!Up::K("stack up")
 ^!Down::K("stack down")
-; Cycle through windows hidden behind (Alt + [ and Alt + ])
+^!Up::K("stack up")
+^!Right::K("stack right")
+
+; Stack Directional - Vim (Ctrl + Alt + HJKL)
+^!h::K("stack left")
+^!j::K("stack down")
+^!k::K("stack up")
+^!l::K("stack right")
+
+; Cycle Stacked Windows (Alt + [ and Alt + ])
 ![::K("cycle-stack previous")
 !]::K("cycle-stack next")
 
-; Pull window out of a stack (Alt + U)
+; Unstack Current Window (Alt + U)
 !u::K("unstack")
 
 ; =============================================================================
@@ -81,33 +88,41 @@ K(cmd) {
 !f::K("toggle-float")
 !o::K("toggle-monocle")
 !m::K("minimize")
-;!+m::K("restore-windows")
+!+m::K("unminimize")
 !w::K("toggle-workspace-layer")
 !t::K("toggle-transparency")
-!p::K("toggle-pause")           ; Alt+P  pause/unpause komorebi tiling on focused workspace
+!p::K("toggle-pause")           ; Alt+P pause/unpause komorebi tiling on focused workspace
+
+; Equalize layout (rebalance window splits)
+!e::K("retile")
 
 
 ; =============================================================================
 ; 5. ULTRAWIDE & WORKSPACES
 ; =============================================================================
 !Enter::K("promote-swap")     ; Promote to Center
-#^!Left::K("promote-window left")
-#^!Right::K("promote-window right") 
-!=::K("resize-axis horizontal increase") 
-!-::K("resize-axis horizontal decrease") 
-!+=::K("resize-axis vertical increase") 
-!+-::K("resize-axis vertical decrease") 
+;^!Left::K("promote focus")      ; Promote focused window to master without re-aiming
+;^!Right::K("cycle-layout next") ; Fast cycle layouts (e.g. Ultrawide Column Split, BSP, Vertical)
 
+; Sizing (Horizontal & Vertical increments)
+!=::K("resize-axis horizontal increase")
+!-::K("resize-axis horizontal decrease")
+!+=::K("resize-axis vertical increase")
+!+-::K("resize-axis vertical decrease")
+
+; Workspace Focus (Alt + 1..4)
 !1::K("focus-workspace 0")
 !2::K("focus-workspace 1")
 !3::K("focus-workspace 2")
 !4::K("focus-workspace 3")
 
+; Move Window & Follow Focus (Alt + Shift + 1..4)
 !+1::K("move-to-workspace 0")
 !+2::K("move-to-workspace 1")
 !+3::K("move-to-workspace 2")
 !+4::K("move-to-workspace 3")
 
+; Send Window Silently (Alt + Ctrl + 1..4)
 !^1::K("send-to-workspace 0")
 !^2::K("send-to-workspace 1")
 !^3::K("send-to-workspace 2")
@@ -118,7 +133,7 @@ K(cmd) {
 ; =============================================================================
 !+r::K("reload-configuration")
 !+q::K("close")
-!+m::K("toggle-mouse-follows-focus")
+!^m::K("toggle-mouse-follows-focus")
 
 ; Cycle to the next layout style
 !+.:: {
