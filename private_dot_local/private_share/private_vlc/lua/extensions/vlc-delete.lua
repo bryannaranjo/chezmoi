@@ -57,6 +57,12 @@ function windows_delete(file, trys, pause)
 	return nil, "Unable to delete file"
 end
 
+-- Quote a string for /bin/sh: wrap it in single quotes and write each
+-- single quote inside it as '\''. Nothing inside single quotes is expanded.
+function shell_quote(s)
+	return "'" .. (string.gsub(s, "'", "'\\''")) .. "'"
+end
+
 function remove_from_playlist()
 	local id = vlc.playlist.current()
 	vlc.playlist.next()
@@ -96,12 +102,10 @@ function activate()
 
 		if trash_put_exists then
 			vlc.msg.dbg("[vlc-delete] removing using trash-put")
-			uri = string.gsub(uri, "\"", "\\\"")
-			retval, err = os.execute("trash-put \"" .. uri .. "\"")
+			retval, err = os.execute("trash-put -- " .. shell_quote(uri))
 		elseif rm_exists then
 			vlc.msg.dbg("[vlc-delete] removing using rm")
-			uri = string.gsub(uri, "\"", "\\\"")
-			retval, err = os.execute("rm \"" .. uri .. "\"")
+			retval, err = os.execute("rm -- " .. shell_quote(uri))
 		else
 			vlc.msg.dbg("[vlc-delete] removing using os.remove")
 			retval, err = os.remove(uri)

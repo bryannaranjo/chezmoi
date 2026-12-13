@@ -42,6 +42,12 @@ function file_exists(file)
 	return type(retval) == "number" and retval == 0
 end
 
+-- Quote a string for /bin/sh: wrap it in single quotes and write each
+-- single quote inside it as '\''. Nothing inside single quotes is expanded.
+function shell_quote(s)
+	return "'" .. (string.gsub(s, "'", "'\\''")) .. "'"
+end
+
 function remove_from_playlist()
 	-- The old item ID is now stored globally to be safe to delete later
 	if old_item_id then
@@ -82,8 +88,8 @@ function perform_move(destination_folder)
 	local destination_uri = parent_dir .. (is_posix and "/" or "\\") .. destination_folder .. (is_posix and "/" or "\\") .. filename
 
 	if is_posix then
-		os.execute("mkdir -p \"" .. parent_dir .. "/" .. destination_folder .. "\"")
-		retval, err = os.execute("mv \"" .. current_uri .. "\" \"" .. destination_uri .. "\"")
+		os.execute("mkdir -p " .. shell_quote(parent_dir .. "/" .. destination_folder))
+		retval, err = os.execute("mv -- " .. shell_quote(current_uri) .. " " .. shell_quote(destination_uri))
 	else
 		os.execute("mkdir \"" .. parent_dir .. "\\" .. destination_folder .. "\"")
 		retval, err = os.execute("move /Y \"" .. current_uri .. "\" \"" .. destination_uri .. "\"")
